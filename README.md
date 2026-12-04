@@ -4,10 +4,14 @@
 
 <img alt="Chevereto" src="LOGO.svg" width="100%">
 
-[![Chevereto Docs](https://img.shields.io/badge/chevereto-docs-50C878?style=flat-square)](https://v4-docs.chevereto.com/)
-[![Chevereto Community](https://img.shields.io/badge/chevereto-community-blue?style=flat-square)](https://chevereto.com/community)
-[![Chevereto Discord](https://img.shields.io/badge/chevereto-discord-5865F2?style=flat-square)](https://chevereto.com/go/discord)
-[![Chevereto Demo](https://img.shields.io/badge/chevereto-demo-d4af37?style=flat-square)](https://demo.chevereto.com)
+[![Docs](https://img.shields.io/badge/docs-50C878?style=flat-square)](https://docs.chevereto.com/)
+[![Blog](https://img.shields.io/badge/blog-coral?style=flat-square)](https://blog.chevereto.com/)
+[![Community](https://img.shields.io/badge/community-dodgerblue?style=flat-square)](https://chevereto.com/community)
+[![Demo](https://img.shields.io/badge/demo-hotpink?style=flat-square)](https://demo.chevereto.com)
+[![Editions](https://img.shields.io/badge/editions-goldenrod?style=flat-square)](https://docs.chevereto.com/introduction/editions/compare.html)
+[![Chevereto Cloud](https://img.shields.io/badge/cloud-deepskyblue?style=flat-square)](https://cloud.chevereto.com)
+[![Youtube](https://img.shields.io/badge/YouTube-red?style=flat-square)](https://www.youtube.com/@cheveretocms)
+[![Awesome F/OSS](https://img.shields.io/badge/Awesome_F%2FOSS-Certified-black?colorA=&colorB=874efe&style=flat-square)](https://awsmfoss.com/chevereto/)
 
 Collection of bash scripts to install Chevereto in any VPS (Virtual Private Server).
 
@@ -29,11 +33,11 @@ Collection of bash scripts to install Chevereto in any VPS (Virtual Private Serv
 
 ## Ubuntu
 
-> **Note**: Ubuntu LTS 24.04 is recommended. If you run other system you may need to alter the scripts. Feel free to contribute.
+> **Note**: Ubuntu LTS 26.04 is recommended. If you run other system you may need to alter the scripts. Feel free to contribute.
 
 ### Prepare Ubuntu
 
-The [prepare.sh](ubuntu/24.04/prepare.sh) script install the system stack on Ubuntu.
+The [prepare.sh](ubuntu/26.04/prepare.sh) script install the system stack on Ubuntu.
 
 Reboot the VPS to make sure to apply any pending kernel updates:
 
@@ -41,13 +45,13 @@ Reboot the VPS to make sure to apply any pending kernel updates:
 systemctl reboot
 ```
 
-Make sure to change `24.04` to match your Ubuntu LTS:
+Make sure to change `26.04` to match your Ubuntu LTS:
 
 ```sh
-bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.3/ubuntu/24.04/prepare.sh)
+bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.5/ubuntu/26.04/prepare.sh)
 ```
 
-> Available 20.04, 22.04 and 24.04
+> Available 20.04, 22.04, 24.04 and 26.04
 
 This message will be shown on success:
 
@@ -73,7 +77,7 @@ systemctl reboot
 Make sure to change `12` to match your Debian (available 12).
 
 ```sh
-bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.3/debian/12/prepare.sh)
+bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.5/debian/12/prepare.sh)
 ```
 
 This message will be shown on success:
@@ -94,7 +98,7 @@ The [new.sh](common/new.sh) script downloads Chevereto and configures Apache HTT
 This is intended to brand new installations and it should run after prepare step as it assumes that the system stack is ready.
 
 ```sh
-bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.3/common/new.sh)
+bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.5/common/new.sh)
 ```
 
 #### Notes
@@ -117,7 +121,7 @@ The [get.sh](common/get.sh) script download and extracts Chevereto in the **curr
 * Run the following command
 
 ```sh
-bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.3/common/get.sh)
+bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.5/common/get.sh)
 ```
 
 ### Cloudflare remote IP
@@ -127,7 +131,7 @@ The [cf-remoteip.sh](common/cf-remoteip.sh) script syncs the known IPs for Cloud
 > **Warning**: If you use CloudFlare and not complete this setup your Chevereto installation won't be able to retrieve real visitors IP.
 
 ```sh
-bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.3/common/cf-remoteip.sh)
+bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.5/common/cf-remoteip.sh)
 ```
 
 * To save the above script in your VPS:
@@ -135,7 +139,7 @@ bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.3/common/cf-rem
 ```sh
 curl -f -SOJL \
     --output-dir /etc/apache2 \
-    https://raw.githubusercontent.com/chevereto/vps/4.3/common/cf-remoteip.sh
+    https://raw.githubusercontent.com/chevereto/vps/4.5/common/cf-remoteip.sh
 ```
 
 * To add the above script to CRON (cron.d) to keep these IP ranges auto updated:
@@ -165,5 +169,5 @@ certbot --apache -d example.com -d www.example.com
 The [wipe-v3-leftovers.sh](common/wipe-v3-leftovers.sh) script removes any previous Chevereto V3 installation leftovers from the current working folder.
 
 ```sh
-bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.3/common/wipe-v3-leftovers.sh)
+bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.5/common/wipe-v3-leftovers.sh)
 ```
