@@ -21,11 +21,18 @@ Collection of bash scripts to install Chevereto in any VPS (Virtual Private Serv
 * Apache HTTP Web server
 * MySQL Server
 * Redis
+* libvips (built from source, see below)
 * Composer
 * FFmpeg
 * Certbot
 * ExifTool
 * exiftran
+
+## libvips
+
+The `prepare.sh` scripts build [libvips](https://github.com/libvips/libvips) from source at `/usr/local` (same version and build options as [chevereto/docker](https://github.com/chevereto/docker)), enable PHP FFI (`ffi.enable = true`) and `new.sh` sets `CHEVERETO_IMAGE_LIBRARY` to `vips`.
+
+Optional formats (HEIF/AVIF, JPEG XL, GIF save via cgif, SPNG, Highway SIMD, ImageMagick fallback) are enabled when the distro provides the required libraries, so older systems get fewer formats. Run `vips --vips-config` to check what got enabled.
 
 ## Instructions
 

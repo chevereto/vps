@@ -58,6 +58,66 @@ $SUDO apt-get install -qq -y mariadb-server
 $SUDO apt-get install -qq -y redis-server
 $SUDO apt-get install -qq -y php8.3 php8.3-{bcmath,common,cli,curl,fileinfo,gd,imagick,intl,mbstring,mysql,opcache,pdo,pdo-mysql,xml,xmlrpc,zip,redis}
 
+# libvips (mirrors chevereto/docker 5.0)
+LIBVIPS=8.18.7
+if [ "$(vips --version 2>/dev/null)" != "vips-${LIBVIPS}" ]; then
+    echo "Building libvips ${LIBVIPS}"
+    LIBVIPS_DEPS=""
+    for p in build-essential pkg-config curl xz-utils meson ninja-build \
+        libglib2.0-dev libexpat1-dev libexif-dev libspng-dev libcgif-dev \
+        libimagequant-dev libhwy-dev libffi-dev libjpeg-dev libpng-dev \
+        libwebp-dev libheif-dev libjxl-dev liblcms2-dev; do
+        if apt-cache policy "$p" 2>/dev/null | grep -q 'Candidate: [^(]'; then
+            LIBVIPS_DEPS="$LIBVIPS_DEPS $p"
+        fi
+    done
+    for p in libmagickcore-7.q16-dev libmagickcore-6.q16-dev; do
+        if apt-cache policy "$p" 2>/dev/null | grep -q 'Candidate: [^(]'; then
+            LIBVIPS_DEPS="$LIBVIPS_DEPS $p"
+            break
+        fi
+    done
+    $SUDO apt-get install -qq -y $LIBVIPS_DEPS
+    LIBVIPS_SRC=$(mktemp -d)
+    curl -fsSL "https://github.com/libvips/libvips/releases/download/v${LIBVIPS}/vips-${LIBVIPS}.tar.xz" | tar -xJ -C "$LIBVIPS_SRC"
+    (
+        cd "$LIBVIPS_SRC/vips-${LIBVIPS}"
+        meson setup build \
+            --prefix=/usr/local \
+            --libdir=lib \
+            --buildtype=release \
+            -Dmodules=disabled \
+            -Dintrospection=disabled \
+            -Dcplusplus=false \
+            -Dexamples=false \
+            -Ddeprecated=false \
+            -Djpeg=enabled \
+            -Dwebp=enabled \
+            -Dtiff=disabled \
+            -Dopenjpeg=disabled \
+            -Dspng=auto \
+            -Dheif=auto \
+            -Djpeg-xl=auto \
+            -Dlcms=auto \
+            -Dexif=auto \
+            -Dcgif=auto \
+            -Dimagequant=auto \
+            -Dhighway=auto \
+            -Dmagick=auto \
+            -Dmagick-package=MagickCore
+        meson compile -C build
+        $SUDO meson install -C build
+    )
+    rm -rf "$LIBVIPS_SRC"
+    $SUDO ldconfig
+fi
+vips --version
+
+# PHP FFI (required by libvips binding)
+PHP_VERSION=$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')
+printf "; priority=99\nffi.enable = true\n" | $SUDO tee /etc/php/${PHP_VERSION}/mods-available/vips.ini >/dev/null
+$SUDO phpenmod -v ${PHP_VERSION} vips
+
 # composer
 if ! command -v composer &>/dev/null; then
     echo "Installing composer"
@@ -79,5 +139,10 @@ fi
 # safe update
 update
 
+for svc in apache2 php${PHP_VERSION}-fpm; do
+    if $SUDO systemctl is-enabled --quiet "$svc" 2>/dev/null; then
+        $SUDO systemctl restart "$svc"
+    fi
+done
 $SUDO systemctl enable --now redis-server
 echo "[OK] Stack ready for Chevereto!"
