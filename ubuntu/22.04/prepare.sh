@@ -28,6 +28,8 @@ apt-get install -qq -y exiftran
 apt-get install -qq -y php8.2
 apt-get install -qq -y php8.2-{common,bcmath,cli,curl,fileinfo,gd,imagick,intl,mbstring,mysql,opcache,pdo,pdo-mysql,xml,xmlrpc,zip}
 apt-get install -qq -y python3-certbot-apache unzip
+apt-get install -qq -y redis-server
+apt-get install -qq -y php8.2-redis
 
 # composer
 if ! command -v composer &>/dev/null; then
@@ -51,4 +53,5 @@ fi
 update
 
 systemctl restart apache2
+systemctl enable --now redis-server
 echo "[OK] Stack ready for Chevereto!"

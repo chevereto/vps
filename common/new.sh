@@ -104,6 +104,7 @@ In a web browser, you can view:
 On the server:
  * The default web root is located at /var/www/html
  * The MySQL root password is saved at /root/.mysql_password
+ * The Redis password is saved at /root/.redis_password
  * Certbot is preinstalled, to configure HTTPS run:
    > certbot --apache -d example.com -d www.example.com
 
@@ -172,6 +173,24 @@ EOM
 
 CHEVERETO_ENCRYPTION_KEY=$(openssl rand -base64 32)
 
+# Redis
+CHEVERETO_CACHE_HOST=127.0.0.1
+CHEVERETO_CACHE_PORT=6379
+CHEVERETO_CACHE_PASSWORD=$(openssl rand -hex 32)
+REDIS_CONF=/etc/redis/redis.conf
+sed -i -E '/^\s*(requirepass|bind|protected-mode)\s/d' $REDIS_CONF
+cat >>$REDIS_CONF <<EOM
+bind 127.0.0.1 -::1
+protected-mode yes
+requirepass ${CHEVERETO_CACHE_PASSWORD}
+EOM
+cat >/root/.redis_password <<EOM
+REDIS_PASSWORD="${CHEVERETO_CACHE_PASSWORD}"
+EOM
+chmod 600 /root/.redis_password
+systemctl enable redis-server
+systemctl restart redis-server
+
 # Settings
 cat >"$WORKING_DIR/app/env.php" <<EOM
 <?php
@@ -184,6 +203,10 @@ return [
     'CHEVERETO_DB_USER' => '${CHEVERETO_DB_USER}',
     'CHEVERETO_DB_TABLE_PREFIX' => 'chv_',
     'CHEVERETO_ENCRYPTION_KEY' => '${CHEVERETO_ENCRYPTION_KEY}',
+    'CHEVERETO_CACHE_DRIVER' => 'redis',
+    'CHEVERETO_CACHE_HOST' => '${CHEVERETO_CACHE_HOST}',
+    'CHEVERETO_CACHE_PORT' => '${CHEVERETO_CACHE_PORT}',
+    'CHEVERETO_CACHE_PASSWORD' => '${CHEVERETO_CACHE_PASSWORD}',
 ];
 EOM
 

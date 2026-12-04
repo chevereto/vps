@@ -23,6 +23,7 @@ apt-get install -qq -y ffmpeg
 apt-get install -qq -y libimage-exiftool-perl
 apt-get install -qq -y exiftran
 apt-get install -qq -y python3-certbot-apache unzip
+apt-get install -qq -y redis-server
 add-apt-repository -y ppa:ondrej/php
 add-apt-repository -y ppa:ondrej/apache2
 apt-get install -qq -y apache2 libapache2-mod-php8.3
@@ -43,6 +44,7 @@ apt-get install -qq -y php8.3-pdo-mysql
 apt-get install -qq -y php8.3-xml
 apt-get install -qq -y php8.3-xmlrpc
 apt-get install -qq -y php8.3-zip
+apt-get install -qq -y php8.3-redis
 
 # composer
 if ! command -v composer &>/dev/null; then
@@ -66,4 +68,5 @@ fi
 update
 
 systemctl restart apache2
+systemctl enable --now redis-server
 echo "[OK] Stack ready for Chevereto!"

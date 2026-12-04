@@ -55,7 +55,8 @@ fi
 
 $SUDO apt-get install -qq -y ca-certificates software-properties-common unzip ffmpeg cron libimage-exiftool-perl exiftran
 $SUDO apt-get install -qq -y mariadb-server
-$SUDO apt-get install -qq -y php8.3 php8.3-{bcmath,common,cli,curl,fileinfo,gd,imagick,intl,mbstring,mysql,opcache,pdo,pdo-mysql,xml,xmlrpc,zip}
+$SUDO apt-get install -qq -y redis-server
+$SUDO apt-get install -qq -y php8.3 php8.3-{bcmath,common,cli,curl,fileinfo,gd,imagick,intl,mbstring,mysql,opcache,pdo,pdo-mysql,xml,xmlrpc,zip,redis}
 
 # composer
 if ! command -v composer &>/dev/null; then
@@ -78,4 +79,5 @@ fi
 # safe update
 update
 
+$SUDO systemctl enable --now redis-server
 echo "[OK] Stack ready for Chevereto!"

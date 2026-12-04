@@ -23,6 +23,7 @@ apt-get install -qq -y ffmpeg
 apt-get install -qq -y libimage-exiftool-perl
 apt-get install -qq -y exiftran
 apt-get install -qq -y python3-certbot-apache unzip
+apt-get install -qq -y redis-server
 # PHP from Ubuntu repositories (unversioned meta-packages)
 apt-get install -qq -y apache2 libapache2-mod-php
 apt-get install -qq -y php
@@ -38,6 +39,7 @@ apt-get install -qq -y php-mysql
 apt-get install -qq -y php-xml
 apt-get install -qq -y php-xmlrpc
 apt-get install -qq -y php-zip
+apt-get install -qq -y php-redis
 
 # composer
 if ! command -v composer &>/dev/null; then
@@ -61,4 +63,5 @@ fi
 update
 
 systemctl restart apache2
+systemctl enable --now redis-server
 echo "[OK] Stack ready for Chevereto!"

@@ -20,6 +20,7 @@ Collection of bash scripts to install Chevereto in any VPS (Virtual Private Serv
 * PHP
 * Apache HTTP Web server
 * MySQL Server
+* Redis
 * Composer
 * FFmpeg
 * Certbot
@@ -93,7 +94,7 @@ This message will be shown on success:
 
 ### New
 
-The [new.sh](common/new.sh) script downloads Chevereto and configures Apache HTTP Web server, MySQL and CRON. Its purpose is to prepare for [Chevereto Installation](https://v4-docs.chevereto.com/application/installing/installation.html).
+The [new.sh](common/new.sh) script downloads Chevereto and configures Apache HTTP Web server, MySQL, Redis and CRON. Its purpose is to prepare for [Chevereto Installation](https://v4-docs.chevereto.com/application/installing/installation.html).
 
 This is intended to brand new installations and it should run after prepare step as it assumes that the system stack is ready.
 
@@ -107,6 +108,7 @@ On the server:
 
 * The web root is located at `/var/www/html`
 * The MySQL root password is saved at `/root/.mysql_password`
+* The Redis password is saved at `/root/.redis_password` (Redis listens on localhost only)
 * Logs are at `/var/log/apache2`
 
 IMPORTANT:
