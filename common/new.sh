@@ -27,7 +27,7 @@ done
 
 # Tags
 CHEVERETO_SOFTWARE="chevereto"
-CHEVERETO_VERSION="4"
+CHEVERETO_VERSION="5"
 CHEVERETO_TAG=${CHEVERETO_TAG:-${CHEVERETO_VERSION}}
 CHEVERETO_PACKAGE=$CHEVERETO_TAG
 CHEVERETO_API_DOWNLOAD="https://chevereto.com/api/download/"
@@ -123,7 +123,7 @@ EOF
 EOM
 chmod +x /etc/update-motd.d/99-one-click
 cat >/etc/cron.d/chevereto <<EOM
-* * * * * www-data php /var/www/html/app/bin/legacy -C cron
+* * * * * www-data php /var/www/html/app/bin/cli -C cron
 EOM
 
 # scripts/10-php.sh

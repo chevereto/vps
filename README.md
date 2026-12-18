@@ -56,7 +56,7 @@ systemctl reboot
 Make sure to change `26.04` to match your Ubuntu LTS:
 
 ```sh
-bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.5/ubuntu/26.04/prepare.sh)
+bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/5.0/ubuntu/26.04/prepare.sh)
 ```
 
 > Available 20.04, 22.04, 24.04 and 26.04
@@ -85,7 +85,7 @@ systemctl reboot
 Make sure to change `12` to match your Debian (available 12).
 
 ```sh
-bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.5/debian/12/prepare.sh)
+bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/5.0/debian/12/prepare.sh)
 ```
 
 This message will be shown on success:
@@ -101,12 +101,12 @@ This message will be shown on success:
 
 ### New
 
-The [new.sh](common/new.sh) script downloads Chevereto and configures Apache HTTP Web server, MySQL, Redis and CRON. Its purpose is to prepare for [Chevereto Installation](https://v4-docs.chevereto.com/application/installing/installation.html).
+The [new.sh](common/new.sh) script downloads Chevereto and configures Apache HTTP Web server, MySQL, Redis and CRON. Its purpose is to prepare for [Chevereto Installation](https://v5-docs.chevereto.com/application/installing/installation.html).
 
 This is intended to brand new installations and it should run after prepare step as it assumes that the system stack is ready.
 
 ```sh
-bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.5/common/new.sh)
+bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/5.0/common/new.sh)
 ```
 
 #### Notes
@@ -130,7 +130,7 @@ The [get.sh](common/get.sh) script download and extracts Chevereto in the **curr
 * Run the following command
 
 ```sh
-bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.5/common/get.sh)
+bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/5.0/common/get.sh)
 ```
 
 ### Cloudflare remote IP
@@ -140,7 +140,7 @@ The [cf-remoteip.sh](common/cf-remoteip.sh) script syncs the known IPs for Cloud
 > **Warning**: If you use CloudFlare and not complete this setup your Chevereto installation won't be able to retrieve real visitors IP.
 
 ```sh
-bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.5/common/cf-remoteip.sh)
+bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/5.0/common/cf-remoteip.sh)
 ```
 
 * To save the above script in your VPS:
@@ -148,7 +148,7 @@ bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.5/common/cf-rem
 ```sh
 curl -f -SOJL \
     --output-dir /etc/apache2 \
-    https://raw.githubusercontent.com/chevereto/vps/4.5/common/cf-remoteip.sh
+    https://raw.githubusercontent.com/chevereto/vps/5.0/common/cf-remoteip.sh
 ```
 
 * To add the above script to CRON (cron.d) to keep these IP ranges auto updated:
@@ -178,5 +178,5 @@ certbot --apache -d example.com -d www.example.com
 The [wipe-v3-leftovers.sh](common/wipe-v3-leftovers.sh) script removes any previous Chevereto V3 installation leftovers from the current working folder.
 
 ```sh
-bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/4.5/common/wipe-v3-leftovers.sh)
+bash <(curl -s https://raw.githubusercontent.com/chevereto/vps/5.0/common/wipe-v3-leftovers.sh)
 ```
